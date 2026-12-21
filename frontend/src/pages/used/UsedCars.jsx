@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../../config/api";
 import Footer from "../../components/footer/Footer";
-import { usedCarsData } from "../../data/usedcarsdata";
+import { usedcarsdata } from "../../data/usedcarsdata";
 import "./Usedcars.css";
 
 const API_URL = `${API_BASE_URL}/api/used-cars`;
@@ -40,7 +40,7 @@ function UsedCars() {
     fetchUsedCars();
   }, []);
 
-  const allCars = useMemo(() => [...dbCars, ...usedCarsData], [dbCars]);
+  const allCars = useMemo(() => [...dbCars, ...usedcarsdata], [dbCars]);
 
   const [search, setSearch] = useState("");
   const [fuel, setFuel] = useState("All");

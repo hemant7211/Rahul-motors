@@ -1,4 +1,4 @@
-export const usedCarsData = [
+export const usedcarsdata = [
   {
     id: 1,
     name: "Maruti Suzuki Swift",
