@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../../config/api";
 import Footer from "../../components/footer/Footer";
-import { usedCarsData } from "../../data/usedCarsData";
+import { usedCarsData } from "../../data/usedcarsdata";
 import "./Usedcars.css";
 
 const API_URL = `${API_BASE_URL}/api/used-cars`;
