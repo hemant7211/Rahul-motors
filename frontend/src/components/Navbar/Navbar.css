@@ -1,0 +1,390 @@
+
+/* ================================
+   NAVBAR BASE
+================================ */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 0;
+  padding: 4px 1%;
+  box-sizing: border-box;
+  background-color: #010100;
+  color: aliceblue;
+  position: relative;
+  z-index: 1002;
+  filter: brightness(1.3);
+}
+
+/* ================================
+   BRAND LOGO
+================================ */
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+.brand img {
+  display: block;
+  width: 150px;
+  height: 60px;
+  padding: 5px;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: screen;
+}
+
+/* ================================
+   NAVIGATION LINKS
+================================ */
+
+nav ul.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul.nav-links li {
+  list-style: none;
+}
+
+nav ul.nav-links li a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+  color: aliceblue;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+nav ul.nav-links li a:hover {
+  color: #d97706;
+}
+
+nav ul.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #d97706;
+  transition: width 0.3s ease;
+}
+
+nav ul.nav-links li a:hover::after,
+nav ul.nav-links li a.active::after {
+  width: 100%;
+}
+
+nav ul.nav-links li a.active {
+  background: transparent;
+}
+
+/* ================================
+   CART
+================================ */
+
+.navbar-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.navbar-cart-icon {
+  font-size: 19px;
+}
+
+.navbar-cart-count {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border-radius: 50px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ================================
+   LOGIN BUTTON
+================================ */
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border: 1px solid #d97706;
+  border-radius: 30px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ================================
+   MOBILE MENU BUTTON
+================================ */
+
+.menu-toggle {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #d97706;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 1024px) {
+  nav {
+    gap: 10px;
+    padding: 5px 12px;
+  }
+
+  .brand img {
+    width: 125px;
+    height: 55px;
+  }
+
+  nav ul.nav-links {
+    gap: 12px;
+  }
+
+  nav ul.nav-links li a {
+    font-size: 12px;
+  }
+
+  .navbar-cart {
+    font-size: 12px;
+  }
+
+  .login-btn {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+/* ================================
+   MOBILE NAVBAR
+================================ */
+
+@media (max-width: 768px) {
+  nav {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 5px 10px;
+    z-index: 1002;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .brand img {
+    width: 112px;
+    height: 48px;
+    padding: 2px;
+  }
+
+  /* Keep cart visible */
+  .navbar-cart {
+    display: inline-flex;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .navbar-cart-icon {
+    font-size: 18px;
+  }
+
+  /* Login remains visible on mobile */
+  .login-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    margin: 0;
+    border-radius: 22px;
+    font-size: 12px;
+  }
+
+  /* Hamburger button */
+  .menu-toggle {
+    display: inline-flex;
+    position: relative;
+    z-index: 1004;
+    padding: 6px;
+  }
+
+  /* Slide-out navigation panel */
+  nav ul.nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    width: min(78vw, 310px);
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 100px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 24px;
+    overflow-y: auto;
+    background-color: #111827;
+    z-index: 1;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  nav ul.nav-links.active {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  nav ul.nav-links li {
+    width: 100%;
+  }
+
+  nav ul.nav-links li a {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  nav ul.nav-links li a:hover,
+  nav ul.nav-links li a.active {
+    color: #d97706;
+  }
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  nav {
+    gap: 15px;
+    padding: 5px 7px;
+  }
+
+  .brand img {
+    width: 88px;
+    height: 43px;
+  }
+
+  .navbar-cart {
+    font-size: 11px;
+  }
+
+  .navbar-cart-icon {
+    font-size: 16px;
+  }
+
+  .login-btn {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .menu-toggle {
+    padding: 5px;
+    font-size: 23px;
+  }
+}
+
+
+
+/* MOBILE NAVIGATION POSITIONING FIX */
+@media (max-width: 768px) {
+  #root > nav,
+  #root > div > nav {
+    position: relative;
+    z-index: 1002;
+  }
+
+  nav ul.nav-links {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(78vw, 290px);
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 100px 20px 30px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    background: #111827;
+    z-index: 1003;
+    transform: translateX(-105%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  nav ul.nav-links.active {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+}

@@ -1,0 +1,499 @@
+
+/* /* ===== Page ===== */
+.sp-detail-page {
+  min-height: 100vh;
+  background: #252424;
+  color: #f7f7f7;
+  padding: 30px 8% 60px;
+  box-sizing: border-box;
+}
+
+/* ===== Layout ===== */
+.sp-detail-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4%;
+  align-items: start;
+  padding: 10px;
+}
+/* ===== Image box (same size for every product) ===== */
+.sp-detail-image {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;            /* white frame, product photos ke saath match karta hai */
+  border: 8px solid #d41f1f;
+}
+
+.sp-detail-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;         /* poori image dikhegi, crop nahi */
+  object-position: center;
+  display: block;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.sp-detail-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 1;
+  background: #ff8b22;
+  color: #111;
+  padding: 9px 14px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ===== Product info ===== */
+.sp-detail-info {
+  min-width: 0;
+}
+
+.sp-detail-eyebrow {
+  color: #ff8b22;
+  letter-spacing: 2px;
+  font-size: 13px;
+  margin: -2px 0 20px;
+}
+
+.sp-detail-info h1 {
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.15;
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
+}
+
+.sp-detail-price {
+  color: #ff8b22;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 24px;
+}
+
+.sp-detail-description {
+  color: #d0d0d0;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.sp-detail-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid #3b3b3b;
+  font-size: 15px;
+}
+
+.sp-detail-row strong {
+  max-width: 60%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.sp-detail-available   { color: #35d783; }
+.sp-detail-unavailable { color: #ff5555; }
+
+/* ===== WhatsApp button ===== */
+.sp-whatsapp-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 19px 16px;
+  background: #ff8b22;
+  color: #111;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sp-whatsapp-btn:hover     { background: #ffa34d; }
+.sp-whatsapp-btn:disabled  { cursor: not-allowed; opacity: 0.5; }
+
+/* ===== Continue shopping ===== */
+.sp-continue-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #ff8b22;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.sp-continue-link:hover { text-decoration: underline; }
+
+/* ===== Not found ===== */
+.sp-not-found {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.sp-not-found a { color: #ff8b22; }
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .sp-detail-page { padding: 20px 5% 45px; }
+
+  .sp-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .sp-detail-info h1 { font-size: 36px; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 460px) {
+  .sp-detail-page { padding: 16px 12px 40px; }
+
+  .sp-detail-layout { padding: 0; }
+
+  .sp-detail-image { border-width: 6px; }
+
+  .sp-detail-eyebrow {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .sp-detail-info h1    { font-size: 30px; }
+  .sp-detail-price      { font-size: 25px; }
+
+  .sp-detail-row {
+    font-size: 13px;
+    gap: 13px;
+  }
+
+  .sp-detail-row strong { max-width: 58%; }
+
+  .sp-whatsapp-btn { padding: 15px 10px; }
+} 
+
+.sp-detail-page {
+  min-height: 100vh;
+  background: #121212;
+  color: #f5f5f5;
+  padding: 40px 8% 60px;
+  box-sizing: border-box;
+}
+
+.sp-detail-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Image panel: ek hi color, koi double box nahi */
+.sp-detail-image {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #f4f4f4;
+  border: 1px solid #2e2e2e;
+  border-radius: 14px;
+}
+
+.sp-detail-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  object-fit: contain;
+  mix-blend-mode: multiply;   /* photo ka white/grey bg panel mein ghul jaata hai */
+}
+
+.sp-detail-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  background: #121212;
+  color: #ff8b22;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sp-detail-eyebrow {
+  color: #ff8b22;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin: 0 0 16px;
+}
+
+.sp-detail-info h1 {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: #fff;
+}
+
+.sp-detail-price {
+  color: #ff8b22;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 20px;
+}
+
+.sp-detail-description {
+  color: #b5b5b5;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.sp-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid #2b2b2b;
+  font-size: 15px;
+}
+
+.sp-detail-row span   { color: #9a9a9a; }
+.sp-detail-row strong { color: #f5f5f5; text-align: right; max-width: 60%; }
+
+.sp-detail-available   { color: #35d783 !important; }
+.sp-detail-unavailable { color: #ff5555 !important; }
+
+.sp-whatsapp-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 18px 16px;
+  background: #ff8b22;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.sp-whatsapp-btn:hover    { background: #ffa34d; }
+.sp-whatsapp-btn:active   { transform: scale(0.99); }
+.sp-whatsapp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.sp-continue-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #ff8b22;
+  text-decoration: none;
+}
+.sp-continue-link:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .sp-detail-layout { grid-template-columns: 1fr; gap: 28px; }
+  .sp-detail-image  { height: 420px; }
+}
+
+@media (max-width: 460px) {
+  .sp-detail-page {
+    padding: 90px 16px 40px;   /* 90px = navbar ki height + thodi jagah */
+  }
+
+  .sp-detail-layout {
+    padding: 2px;
+    gap: 24px;
+  }
+
+  .sp-detail-image {
+    height: 300px;
+    border-radius: 12px;
+  }
+
+  .sp-detail-image img { padding: 16px; }
+
+  .sp-detail-eyebrow { font-size: 11px; letter-spacing: 1.5px; }
+  .sp-detail-info h1 { font-size: 28px; }
+  .sp-detail-price   { font-size: 24px; }
+  .sp-detail-row     { font-size: 13px; gap: 12px; }
+  .sp-detail-row strong { max-width: 58%; }
+  .sp-whatsapp-btn   { padding: 16px 10px; }
+}
+/* ACTION BUTTONS */
+.sp-detail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.sp-add-cart-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #d97706;
+  color: #111827;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.sp-add-cart-btn:hover:not(:disabled) {
+  background: #f59e0b;
+}
+
+.sp-add-cart-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* EXTENDED DESCRIPTION */
+.sp-extended-info {
+  max-width: 1150px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+
+.sp-info-box {
+  background: #0d1b28;
+  border: 1px solid #243244;
+  border-radius: 12px;
+  padding: 26px;
+}
+
+.sp-info-box h3 {
+  margin: 0 0 12px;
+  color: #d97706;
+  font-size: 20px;
+}
+
+.sp-info-box p {
+  margin: 0 0 16px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.sp-highlights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 20px;
+}
+
+.sp-highlights-list li {
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+/* SIMILAR ITEMS */
+.sp-similar-section {
+  max-width: 1150px;
+  margin: 50px auto 40px;
+  padding: 0 20px;
+}
+
+.sp-similar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sp-similar-header h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #f9fafb;
+}
+
+.sp-similar-header a {
+  color: #d97706;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-similar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.sp-similar-card {
+  background: #0d1b28;
+  border: 1px solid #243244;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.sp-similar-card:hover {
+  transform: translateY(-5px);
+  border-color: #d97706;
+}
+
+.sp-similar-img {
+  height: 160px;
+  background: #07111b;
+  overflow: hidden;
+}
+
+.sp-similar-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sp-similar-body {
+  padding: 14px;
+}
+
+.sp-similar-cat {
+  font-size: 11px;
+  color: #d97706;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sp-similar-body h4 {
+  margin: 6px 0 8px;
+  font-size: 15px;
+  color: #f9fafb;
+}
+
+.sp-similar-price {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f59e0b;
+}
+
+@media (max-width: 900px) {
+  .sp-similar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sp-highlights-list {
+    grid-template-columns: 1fr;
+  }
+  .sp-similar-grid {
+    grid-template-columns: 1fr;
+  }
+}
