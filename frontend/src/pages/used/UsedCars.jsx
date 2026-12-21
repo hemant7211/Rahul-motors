@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../config/api";
 import Footer from "../../components/footer/Footer";
 import { usedCarsData } from "../../data/usedCarsData";
 import "./Usedcars.css";
 
-const API_URL = "http://localhost:5000/api/used-cars";
+const API_URL = `${API_BASE_URL}/api/used-cars`;
 const formatPrice = (price) => `₹${Number(price).toLocaleString("en-IN")}`;
 
 function UsedCars() {

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../config/api";
 import "../spare/Checkout.css";
 
-const ORDERS_API = "http://localhost:5000/api/orders";
+const ORDERS_API = `${API_BASE_URL}/api/orders`;
 
 function getStoredUser() {
   try {
