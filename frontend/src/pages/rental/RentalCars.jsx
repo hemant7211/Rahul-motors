@@ -152,10 +152,8 @@ function RentalCars() {
 
 Please confirm car availability.`;
 
-    const url =
-      "https://wa.me" + phone + "?text=" + encodeURIComponent(message);
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
-
     closeBooking();
   }
 

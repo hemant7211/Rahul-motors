@@ -231,10 +231,8 @@ ${customer.message ? `*Note:* ${customer.message}` : ""}
 
 Please share availability & test drive details.`;
 
-    const url =
-      "https://wa.me" + phone + "?text=" + encodeURIComponent(message);
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
-
     closeDetails();
   }
   return (

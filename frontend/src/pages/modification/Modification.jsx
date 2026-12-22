@@ -184,10 +184,9 @@ ${itemsText}
 
 Please confirm exact fitment & appointment slot.`;
 
-    const url =
-      "https://wa.me" + phone + "?text=" + encodeURIComponent(message);
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
-  };
+  }
 
   return (
     <>

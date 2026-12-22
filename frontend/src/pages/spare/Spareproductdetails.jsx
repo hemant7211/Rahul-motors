@@ -65,8 +65,7 @@ Price: ₹${product.price.toLocaleString("en-IN")}
 Category: ${product.category}
 Product ID: ${product.id}`;
 
-    const url =
-      "https://wa.me" + phone + "?text=" + encodeURIComponent(message);
+   const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
