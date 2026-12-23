@@ -145,7 +145,7 @@ function Home() {
           <div className="rating-content">
             <span className="rating-stars">★★★★★</span>
             <p className="rating-text"><strong>4.9/5 Rated on Google</strong> • Trusted by Car Owners in Palwal</p>
-            <a href="https://g.page" target="_blank" rel="noopener noreferrer" className="review-cta-btn" >
+            <a href="https://www.google.com/search?q=rahul+motors+palwal&ved=1t:230914&ictx=111&biw=1424&bih=670&dpr=1.35#sv=CAESzQEKuQEStgEKd0FERGJXZVlLV3lKNk9meXZPSUFRcWFnaDZEbVVNTEk1TFBOTjVpcTkwU1Nubm5MY1NiSWxrWkJZa0paUG1OSDZ4SElyakFDQy1aano4LTQ2Nm1sNE5sTkZocUlYOUVQNmF0d0thWlN5SDBPeGIxNzNzUVNLanlzEhdjNXNyYTV6Q0w2YXBodmNQbHRUMWtROBoiQUhOMEU3RnI2SUlrMWktVGNIal9CY3dlY3MxWjktdGM1QRIEODA1MRoBMyoAMAA4AUAAGAAg-YfiOkoCEAE" target="_blank" rel="noopener noreferrer" className="review-cta-btn" >
               See / Write Reviews →
             </a>
           </div>
