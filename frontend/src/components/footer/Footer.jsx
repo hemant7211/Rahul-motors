@@ -90,7 +90,7 @@ function Footer() {
               Home <ArrowRight />
             </Link>
 
-            <Link to="/about">
+            <Link to="/About">
               About Us <ArrowRight />
             </Link>
 

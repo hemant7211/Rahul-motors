@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
+import AboutUs from "./pages/AboutUs.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import { CartProvider } from "./context/CartContext";
@@ -89,6 +90,7 @@ function App() {
           <Routes>
             {/* Public pages */}
             <Route path="/" element={<Home />} />
+             <Route path="/about" element={<AboutUs />} />
             <Route path="/services" element={<Services />} />
             <Route path="/washing" element={<Washing />} />
             <Route path="/modification" element={<Modification />} />
