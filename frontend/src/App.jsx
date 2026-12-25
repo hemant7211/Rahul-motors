@@ -6,6 +6,8 @@ import AboutUs from "./pages/AboutUs.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import { CartProvider } from "./context/CartContext";
+import AdminRoute from './components/AdminRoute';
+import AdminDashboard from './pages/Admin/AdminDashboard';
 
 // Home ko eager load rakhein taaki landing page turant khule
 import Home from "./pages/home/Home";
@@ -127,6 +129,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            <Route
+  path="/admin"
+  element={
+    <AdminRoute>
+      <AdminDashboard />
+    </AdminRoute>
+  }
+/>
 
             {/* Public car pages */}
             <Route path="/rental-cars" element={<RentalCars />} />

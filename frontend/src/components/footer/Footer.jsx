@@ -106,8 +106,8 @@ function Footer() {
               Spare Parts <ArrowRight />
             </Link>
 
-            <Link to="/contact">
-              Contact Us <ArrowRight />
+            <Link to="/washing">
+              Detailing cars <ArrowRight />
             </Link>
 
           </div>
