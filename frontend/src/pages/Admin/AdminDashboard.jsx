@@ -18,28 +18,37 @@ const AdminDashboard = () => {
 
     const token = localStorage.getItem('token');
 
-    const fetchAdminData = async () => {
-        try {
-            setLoading(true);
-            const res = await fetch(`${API_BASE}/dashboard`, {
-                headers: { Authorization: `Bearer ${token}` },
-            });
-            if (!res.ok) throw new Error('Access Denied! Sirf Admin hi yeh data dekh sakta hai.');
-            const data = await res.json();
-            setStats(data.stats || {});
-            setOrders(data.orders || []);
-            setCars(data.cars || []);
-            setUsers(data.users || []);
-        } catch (err) {
-            setError(err.message);
-        } finally {
-            setLoading(false);
-        }
-    };
-
     useEffect(() => {
-        fetchAdminData();
-    }, []);
+        let ignore = false;
+
+        const loadDashboard = async () => {
+            try {
+                const res = await fetch(`${API_BASE}/dashboard`, {
+                    cache: 'no-store',
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+                if (!res.ok) throw new Error('Access Denied! Sirf Admin hi yeh data dekh sakta hai.');
+                const data = await res.json();
+
+                if (!ignore) {
+                    setStats(data.stats || {});
+                    setOrders(data.orders || []);
+                    setCars(data.cars || []);
+                    setUsers(data.users || []);
+                }
+            } catch (err) {
+                if (!ignore) setError(err.message);
+            } finally {
+                if (!ignore) setLoading(false);
+            }
+        };
+
+        loadDashboard();
+
+        return () => {
+            ignore = true;
+        };
+    }, [token]);
 
     // Order status update karna
     const handleStatusChange = async (orderId, newStatus) => {
@@ -57,7 +66,7 @@ const AdminDashboard = () => {
                     prev.map((o) => (o._id === orderId ? { ...o, status: newStatus } : o))
                 );
             }
-        } catch (err) {
+        } catch {
             alert('Status update nahi ho paya');
         }
     };
@@ -79,7 +88,7 @@ const AdminDashboard = () => {
                 setCars([savedCar, ...cars]);
                 setNewCar({ title: '', brand: '', price: '', year: '', image: '' });
             }
-        } catch (err) {
+        } catch {
             alert('Car add karne mein error aaya');
         }
     };
@@ -95,7 +104,7 @@ const AdminDashboard = () => {
             if (res.ok) {
                 setCars(cars.filter((c) => c._id !== id));
             }
-        } catch (err) {
+        } catch {
             alert('Delete nahi ho paya');
         }
     };
@@ -188,15 +197,15 @@ const AdminDashboard = () => {
                                         <td>
                                             <select
                                                 className="status-select"
-                                                value={order.status || 'Order Placed'}
+                                                value={order.status || 'Pending'}
                                                 onChange={(e) => handleStatusChange(order._id, e.target.value)}
                                             >
-                                                <option value="Order Placed">Order Placed</option>
+                                                <option value="Pending">Pending</option>
                                                 <option value="Confirmed">Confirmed</option>
-                                                <option value="In Progress">In Progress</option>
-                                                <option value="Delivered">Delivered</option>
+                                                <option value="Completed">Completed</option>
                                                 <option value="Cancelled">Cancelled</option>
                                             </select>
+
                                         </td>
                                     </tr>
                                 ))}
