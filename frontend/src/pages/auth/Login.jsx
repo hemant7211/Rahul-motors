@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../../config/api";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft } from "lucide-react";
 import "./Login.css";
 
 function Login() {
@@ -67,16 +67,18 @@ function Login() {
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
+      const isAdmin = data.user.role === "admin";
+
       setSuccessMsg(
-        loginType === "admin"
-          ? "Owner login successful! Redirecting..."
+        isAdmin
+          ? "Owner login successful! Redirecting to Admin Dashboard..."
           : "Login successful! Welcome to Rahul Motors."
       );
 
       setFormData({ email: "", password: "" });
 
       setTimeout(() => {
-        navigate("/");
+        navigate(isAdmin ? "/admin" : "/", { replace: true });
         window.location.reload();
       }, 900);
     } catch (error) {
@@ -117,8 +119,8 @@ function Login() {
         {/* Right login panel */}
         <div className="auth-form-panel">
           <div className="auth-form-wrapper">
-            <Link to="/" className="auth-back-link">
-              ← Back to Home
+            <Link to="/" className="auth-back-link" aria-label="Back to Home">
+              <ArrowLeft size={22} color="#d97706" strokeWidth={2.5} />
             </Link>
 
             <span className="auth-section-label">YOUR ACCOUNT</span>
@@ -150,7 +152,7 @@ function Login() {
                   setErrorMsg("");
                 }}
               >
-                Owner / Admin
+                Admin
               </button>
             </div>
 

@@ -153,8 +153,9 @@
 .auth-back-link {
   display: inline-block;
   margin-bottom: 36px;
-  color: #6b7280;
-  font-size: 13px;
+  color: #000205;
+  font-size: 15px;
+  padding-right: 15rem;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -165,7 +166,7 @@
 
 .auth-section-label {
   color: #d97706;
-  font-size: 10px;
+  font-size: 30px;
   letter-spacing: 2px;
 }
 
