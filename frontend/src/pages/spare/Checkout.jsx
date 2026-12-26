@@ -81,8 +81,11 @@ function Checkout() {
         },
         body: JSON.stringify({
           orderType: "spare-parts",
+          customerName: customer.name.trim(),
+          customerPhone: customer.phone.trim(),
           deliveryMode: deliveryMethod,
           deliveryAddress: fullAddress,
+          paymentMethod: paymentMethod,
           items: cartItems.map((item) => ({
             name: item.name,
             category: item.category || "",
@@ -293,7 +296,7 @@ function Checkout() {
               )}
             </section>
 
-                        {/* 03. Payment Method */}
+                       {/* 03. Payment Method */}
             <section className="checkout-card">
               <h2>03. Payment Method</h2>
               <label

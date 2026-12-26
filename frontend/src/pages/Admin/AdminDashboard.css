@@ -9,7 +9,7 @@
 /* Left Sidebar */
 .admin-sidebar {
   width: 240px;
-  background-color: #0f172a;
+  background-color: #020202;
   color: #ffffff;
   padding: 24px 16px;
   display: flex;
@@ -20,7 +20,7 @@
 .admin-brand {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #ef4444;
+  color: #fd6500;
   padding: 0 10px 18px 10px;
   border-bottom: 1px solid #1e293b;
   margin-bottom: 10px;
@@ -66,11 +66,11 @@
 }
 
 .stat-box {
-  background: #ffffff;
+  background: #e0dddd;
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #dc2626;
+  border-left: 4px solid #dc5d26;
 }
 
 .stat-box h4 {
@@ -84,7 +84,7 @@
   margin: 8px 0 0 0;
   font-size: 1.75rem;
   font-weight: 800;
-  color: #0f172a;
+  color: black;
 }
 
 .admin-card {
@@ -110,7 +110,7 @@
 }
 
 .admin-table th {
-  background-color: #f8fafc;
+  background-color: #e48d13;
   color: #475569;
   font-weight: 700;
 }
@@ -118,7 +118,7 @@
 .status-select {
   padding: 6px 10px;
   border-radius: 6px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #0a64d2;
   font-weight: 600;
 }
 
@@ -137,7 +137,7 @@
 }
 
 .btn-primary {
-  background-color: #dc2626;
+  background-color: #e3820d;
   color: #ffffff;
   border: none;
   padding: 10px 18px;
@@ -148,7 +148,7 @@
 
 .btn-danger {
   background-color: #fee2e2;
-  color: #dc2626;
+  color: #fa7000;
   border: none;
   padding: 6px 12px;
   border-radius: 6px;
