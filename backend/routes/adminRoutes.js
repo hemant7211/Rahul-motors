@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const verifyAdmin = require('../middleware/adminMiddleware');
+const verifyAdmin = require('../middleware/adminmiddleware');
 
 // Exact exports from your models
 const { SpareOrder, ModificationOrder } = require('../models/order');
-const User = require('../models/user');
-const UsedCar = require('../models/usedcars'); // Apne usedcars model filename ke hisaab se check karein
+const User = require('../models/User');
+const UsedCar = require('../models/usedcar'); // Apne usedcars model filename ke hisaab se check karein
 
 // 1. Admin Dashboard ka saara data ek saath laana
 router.get('/dashboard', verifyAdmin, async (req, res) => {

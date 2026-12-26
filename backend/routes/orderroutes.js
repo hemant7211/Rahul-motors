@@ -8,9 +8,12 @@ router.post("/", protect, async (req, res) => {
   try {
     const {
       orderType,
+      customerName,
+      customerPhone,
       vehicleInfo,
       deliveryMode,
       deliveryAddress,
+      paymentMethod,
       items,
       totalAmount,
     } = req.body;
@@ -22,18 +25,29 @@ router.post("/", protect, async (req, res) => {
       });
     }
 
+    const finalName = customerName || req.user.name;
+    const finalPhone = customerPhone || req.user.phone;
+
+    if (!finalPhone) {
+      return res.status(400).json({
+        success: false,
+        message: "Customer phone number is required.",
+      });
+    }
+
     const TargetModel =
       orderType === "modification" ? ModificationOrder : SpareOrder;
 
     const newOrder = await TargetModel.create({
       userId: req.user._id,
-      customerName: req.user.name,
-      customerPhone: req.user.phone,
+      customerName: finalName,
+      customerPhone: finalPhone,
       customerEmail: req.user.email,
       vehicleInfo: vehicleInfo || "",
       deliveryMode: deliveryMode || "pickup",
       deliveryAddress:
         deliveryAddress || "Workshop Pickup - Rahul Motors, Palwal",
+      paymentMethod: paymentMethod || "cash",
       items,
       totalAmount: Number(totalAmount),
     });
@@ -108,7 +122,7 @@ router.put("/:id/status", protect, async (req, res) => {
     const order = await TargetModel.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!order) {
