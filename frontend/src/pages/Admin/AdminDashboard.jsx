@@ -116,7 +116,7 @@ const AdminDashboard = () => {
         <div className="admin-layout">
             {/* Left Sidebar */}
             <aside className="admin-sidebar">
-                <div className="admin-brand">RAHUL MOTORS ADMIN</div>
+                <div className="admin-brand">ADMIN DASHBOARD</div>
                 <button
                     className={`admin-nav-btn ${activeTab === 'orders' ? 'active' : ''}`}
                     onClick={() => setActiveTab('orders')}
