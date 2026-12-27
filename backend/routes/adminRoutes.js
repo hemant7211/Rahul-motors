@@ -1,11 +1,14 @@
 const express = require('express');
 const router = express.Router();
+const multer = require('multer');
 const verifyAdmin = require('../middleware/adminmiddleware');
 
-// Exact exports from your models
 const { SpareOrder, ModificationOrder } = require('../models/order');
 const User = require('../models/User');
-const UsedCar = require('../models/usedcar'); // Apne usedcars model filename ke hisaab se check karein
+const UsedCar = require('../models/usedcar');
+
+// Multer setup (FormData fields aur file read karne ke liye)
+const upload = multer({ storage: multer.memoryStorage() });
 
 // 1. Admin Dashboard ka saara data ek saath laana
 router.get('/dashboard', verifyAdmin, async (req, res) => {
@@ -13,7 +16,6 @@ router.get('/dashboard', verifyAdmin, async (req, res) => {
     const spareOrders = await SpareOrder.find().sort({ createdAt: -1 }).lean();
     const modOrders = await ModificationOrder.find().sort({ createdAt: -1 }).lean();
 
-    // Dono orders ko tag ke saath combine karna
     const orders = [
       ...spareOrders.map((o) => ({ ...o, orderType: 'Spare Parts' })),
       ...modOrders.map((o) => ({ ...o, orderType: 'Modification' })),
@@ -38,7 +40,7 @@ router.get('/dashboard', verifyAdmin, async (req, res) => {
   }
 });
 
-// 2. Kisi Order ka Status update karna (SpareOrder aur ModificationOrder dono mein check karega)
+// 2. Kisi Order ka Status update karna
 router.put('/orders/:id/status', verifyAdmin, async (req, res) => {
   try {
     const { status } = req.body;
@@ -63,9 +65,12 @@ router.put('/orders/:id/status', verifyAdmin, async (req, res) => {
 });
 
 // 3. Nayi Used Car add karna
-router.post('/cars', verifyAdmin, async (req, res) => {
+router.post('/cars', verifyAdmin, upload.single('image'), async (req, res) => {
   try {
-    const newCar = new UsedCar(req.body);
+    const newCar = new UsedCar({
+      ...req.body,
+      isUserListed: true,
+    });
     await newCar.save();
     res.status(201).json(newCar);
   } catch (err) {
@@ -73,7 +78,26 @@ router.post('/cars', verifyAdmin, async (req, res) => {
   }
 });
 
-// 4. Koi Used Car delete karna
+// 4. Pehle se maujood Used Car ko EDIT / UPDATE karna
+router.put('/cars/:id', verifyAdmin, upload.single('image'), async (req, res) => {
+  try {
+    const updatedCar = await UsedCar.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+
+    if (!updatedCar) {
+      return res.status(404).json({ message: 'Car nahi mili' });
+    }
+
+    res.json(updatedCar);
+  } catch (err) {
+    res.status(400).json({ message: 'Car update karne mein error aaya', error: err.message });
+  }
+});
+
+// 5. Koi Used Car delete karna
 router.delete('/cars/:id', verifyAdmin, async (req, res) => {
   try {
     await UsedCar.findByIdAndDelete(req.params.id);
