@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../../config/api';
 import './AdminDashboard.css';
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-// Apne backend ka URL yahan dalein (Local testing ke liye localhost:5000 ya Render URL)
-const API_BASE = `${API_BASE_URL}/api/admin`;
+
+const ADMIN_API = `${API_BASE_URL}/api/admin`;
+const USED_CARS_API = `${API_BASE_URL}/api/used-cars`;
+
+const formatPrice = (price) => `₹${Number(price || 0).toLocaleString('en-IN')}`;
 
 const AdminDashboard = () => {
     const [activeTab, setActiveTab] = useState('orders');
@@ -12,9 +15,21 @@ const AdminDashboard = () => {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [submittingCar, setSubmittingCar] = useState(false);
 
-    // Nayi Used Car add karne ke liye state
-    const [newCar, setNewCar] = useState({ title: '', brand: '', price: '', year: '', image: '' });
+    // UsedCars.jsx ke exact schema ke hisaab se state
+    const [imageFile, setImageFile] = useState(null);
+    const [newCar, setNewCar] = useState({
+        name: '',
+        variant: '',
+        year: '2022',
+        km: '',
+        fuel: 'Petrol',
+        transmission: 'Manual',
+        owners: '1',
+        price: '',
+        description: '',
+    });
 
     const token = localStorage.getItem('token');
 
@@ -23,7 +38,7 @@ const AdminDashboard = () => {
 
         const loadDashboard = async () => {
             try {
-                const res = await fetch(`${API_BASE}/dashboard`, {
+                const res = await fetch(`${ADMIN_API}/dashboard`, {
                     cache: 'no-store',
                     headers: { Authorization: `Bearer ${token}` },
                 });
@@ -53,7 +68,7 @@ const AdminDashboard = () => {
     // Order status update karna
     const handleStatusChange = async (orderId, newStatus) => {
         try {
-            const res = await fetch(`${API_BASE}/orders/${orderId}/status`, {
+            const res = await fetch(`${ADMIN_API}/orders/${orderId}/status`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -71,38 +86,81 @@ const AdminDashboard = () => {
         }
     };
 
-    // Nayi Car add karna
+    // Nayi Car add karna (Same FormData + Cloudinary endpoint as UsedCars.jsx)
     const handleAddCar = async (e) => {
         e.preventDefault();
+        setSubmittingCar(true);
+
         try {
-            const res = await fetch(`${API_BASE}/cars`, {
+            const formPayload = new FormData();
+            formPayload.append('name', newCar.name.trim());
+            formPayload.append('variant', newCar.variant.trim() || 'Standard');
+            formPayload.append('year', newCar.year);
+            formPayload.append('km', newCar.km);
+            formPayload.append('fuel', newCar.fuel);
+            formPayload.append('transmission', newCar.transmission);
+            formPayload.append('owners', newCar.owners);
+            formPayload.append('price', newCar.price);
+            formPayload.append('description', newCar.description.trim());
+
+            if (imageFile) {
+                formPayload.append('image', imageFile);
+            }
+
+            const res = await fetch(USED_CARS_API, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
                     Authorization: `Bearer ${token}`,
                 },
-                body: JSON.stringify(newCar),
+                body: formPayload,
             });
-            if (res.ok) {
-                const savedCar = await res.json();
-                setCars([savedCar, ...cars]);
-                setNewCar({ title: '', brand: '', price: '', year: '', image: '' });
+
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.message || 'Car add karne mein error aaya');
             }
-        } catch {
-            alert('Car add karne mein error aaya');
+
+            const savedCar = data.car || data;
+            setCars((prev) => [savedCar, ...prev]);
+            setStats((prev) => ({ ...prev, totalCars: (prev.totalCars || 0) + 1 }));
+
+            // Reset form
+            setImageFile(null);
+            e.target.reset();
+            setNewCar({
+                name: '',
+                variant: '',
+                year: '2022',
+                km: '',
+                fuel: 'Petrol',
+                transmission: 'Manual',
+                owners: '1',
+                price: '',
+                description: '',
+            });
+
+            alert('Car successfully add ho gayi aur Used Cars page par live hai!');
+        } catch (err) {
+            alert(err.message || 'Car add karne mein error aaya');
+        } finally {
+            setSubmittingCar(false);
         }
     };
 
-    // Car delete karna
+    // Car delete karna (Same endpoint as UsedCars.jsx)
     const handleDeleteCar = async (id) => {
         if (!window.confirm('Kya aap is car ko delete karna chahte hain?')) return;
         try {
-            const res = await fetch(`${API_BASE}/cars/${id}`, {
+            const res = await fetch(`${USED_CARS_API}/${id}`, {
                 method: 'DELETE',
                 headers: { Authorization: `Bearer ${token}` },
             });
             if (res.ok) {
-                setCars(cars.filter((c) => c._id !== id));
+                setCars((prev) => prev.filter((c) => c._id !== id));
+                setStats((prev) => ({ ...prev, totalCars: Math.max(0, (prev.totalCars || 1) - 1) }));
+            } else {
+                const data = await res.json();
+                alert(data.message || 'Delete nahi ho paya');
             }
         } catch {
             alert('Delete nahi ho paya');
@@ -135,7 +193,6 @@ const AdminDashboard = () => {
                 >
                     👥 Registered Users
                 </button>
-                {/* Sidebar ke sabse neeche add karein */}
                 <button
                     className="admin-nav-btn"
                     style={{ marginTop: 'auto', backgroundColor: '#7f1d1d', color: '#ffffff' }}
@@ -147,7 +204,6 @@ const AdminDashboard = () => {
                 >
                     🚪 Logout
                 </button>
-
             </aside>
 
             {/* Main Content */}
@@ -164,7 +220,7 @@ const AdminDashboard = () => {
                         <p>{stats.totalOrders}</p>
                     </div>
                     <div className="stat-box">
-                        <h4>Total Used Cars</h4>
+                        <h4>Total DB Used Cars</h4>
                         <p>{stats.totalCars}</p>
                     </div>
                     <div className="stat-box">
@@ -192,7 +248,7 @@ const AdminDashboard = () => {
                                     <tr key={order._id}>
                                         <td>#{order._id.slice(-6).toUpperCase()}</td>
                                         <td>{order.customerName || order.name || 'Customer'}</td>
-                                        <td>₹{order.totalAmount || order.price || 0}</td>
+                                        <td>{formatPrice(order.totalAmount || order.price)}</td>
                                         <td><strong>{order.status || 'Order Placed'}</strong></td>
                                         <td>
                                             <select
@@ -205,7 +261,6 @@ const AdminDashboard = () => {
                                                 <option value="Completed">Completed</option>
                                                 <option value="Cancelled">Cancelled</option>
                                             </select>
-
                                         </td>
                                     </tr>
                                 ))}
@@ -217,49 +272,88 @@ const AdminDashboard = () => {
                 {/* TAB 2: USED CARS */}
                 {activeTab === 'cars' && (
                     <div className="admin-card">
-                        <h3>Add New Used Car</h3>
+                        <h3>Add New Used Car (Synced with Used Cars Page)</h3>
                         <form className="car-form" onSubmit={handleAddCar}>
                             <input
                                 type="text"
-                                placeholder="Car Name / Model"
-                                value={newCar.title}
-                                onChange={(e) => setNewCar({ ...newCar, title: e.target.value })}
+                                placeholder="Car Name (e.g., Maruti Swift)"
+                                value={newCar.name}
+                                onChange={(e) => setNewCar({ ...newCar, name: e.target.value })}
                                 required
                             />
                             <input
                                 type="text"
-                                placeholder="Brand (e.g., Maruti, Hyundai)"
-                                value={newCar.brand}
-                                onChange={(e) => setNewCar({ ...newCar, brand: e.target.value })}
+                                placeholder="Variant (e.g., VXI, ZXI+)"
+                                value={newCar.variant}
+                                onChange={(e) => setNewCar({ ...newCar, variant: e.target.value })}
                                 required
                             />
                             <input
                                 type="number"
-                                placeholder="Price (₹)"
+                                placeholder="Model Year (e.g., 2022)"
+                                value={newCar.year}
+                                onChange={(e) => setNewCar({ ...newCar, year: e.target.value })}
+                                required
+                            />
+                            <input
+                                type="number"
+                                placeholder="KM Driven (e.g., 35000)"
+                                value={newCar.km}
+                                onChange={(e) => setNewCar({ ...newCar, km: e.target.value })}
+                                required
+                            />
+                            <select
+                                value={newCar.fuel}
+                                onChange={(e) => setNewCar({ ...newCar, fuel: e.target.value })}
+                            >
+                                <option value="Petrol">Petrol</option>
+                                <option value="Diesel">Diesel</option>
+                                <option value="CNG">CNG</option>
+                            </select>
+                            <select
+                                value={newCar.transmission}
+                                onChange={(e) => setNewCar({ ...newCar, transmission: e.target.value })}
+                            >
+                                <option value="Manual">Manual</option>
+                                <option value="Automatic">Automatic</option>
+                            </select>
+                            <select
+                                value={newCar.owners}
+                                onChange={(e) => setNewCar({ ...newCar, owners: e.target.value })}
+                            >
+                                <option value="1">1st Owner</option>
+                                <option value="2">2nd Owner</option>
+                                <option value="3">3rd Owner</option>
+                            </select>
+                            <input
+                                type="number"
+                                placeholder="Asking Price (₹)"
                                 value={newCar.price}
                                 onChange={(e) => setNewCar({ ...newCar, price: e.target.value })}
                                 required
                             />
                             <input
-                                type="number"
-                                placeholder="Model Year (e.g., 2021)"
-                                value={newCar.year}
-                                onChange={(e) => setNewCar({ ...newCar, year: e.target.value })}
+                                type="text"
+                                placeholder="Short Description (Optional)"
+                                value={newCar.description}
+                                onChange={(e) => setNewCar({ ...newCar, description: e.target.value })}
                             />
                             <input
-                                type="text"
-                                placeholder="Image URL"
-                                value={newCar.image}
-                                onChange={(e) => setNewCar({ ...newCar, image: e.target.value })}
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) => setImageFile(e.target.files?.[0] || null)}
                             />
-                            <button type="submit" className="btn-primary">+ Add Car</button>
+                            <button type="submit" className="btn-primary" disabled={submittingCar}>
+                                {submittingCar ? 'Uploading...' : '+ Add Car'}
+                            </button>
                         </form>
 
                         <table className="admin-table">
                             <thead>
                                 <tr>
-                                    <th>Car</th>
-                                    <th>Brand</th>
+                                    <th>Photo</th>
+                                    <th>Car &amp; Variant</th>
+                                    <th>Specs</th>
                                     <th>Price</th>
                                     <th>Action</th>
                                 </tr>
@@ -267,9 +361,27 @@ const AdminDashboard = () => {
                             <tbody>
                                 {cars.map((car) => (
                                     <tr key={car._id}>
-                                        <td>{car.title || car.name}</td>
-                                        <td>{car.brand}</td>
-                                        <td>₹{car.price}</td>
+                                        <td>
+                                            {car.image ? (
+                                                <img
+                                                    src={car.image}
+                                                    alt={car.name}
+                                                    style={{ width: '60px', height: '42px', objectFit: 'cover', borderRadius: '4px' }}
+                                                />
+                                            ) : (
+                                                <span>No Img</span>
+                                            )}
+                                        </td>
+                                        <td>
+                                            <strong>{car.name || car.title}</strong>
+                                            <div style={{ fontSize: '12px', color: '#9ca3af' }}>
+                                                {car.variant || car.brand || 'Standard'}
+                                            </div>
+                                        </td>
+                                        <td>
+                                            {car.year} • {Number(car.km || 0).toLocaleString('en-IN')} km • {car.fuel || 'Petrol'} • {car.transmission || 'Manual'}
+                                        </td>
+                                        <td><strong>{formatPrice(car.price)}</strong></td>
                                         <td>
                                             <button className="btn-danger" onClick={() => handleDeleteCar(car._id)}>
                                                 Delete
