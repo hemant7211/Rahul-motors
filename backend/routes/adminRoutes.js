@@ -1,14 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
 const verifyAdmin = require('../middleware/adminmiddleware');
+const { upload } = require('../utils/cloudinary');
 
 const { SpareOrder, ModificationOrder } = require('../models/order');
 const User = require('../models/User');
 const UsedCar = require('../models/usedcar');
-
-// Multer setup (FormData fields aur file read karne ke liye)
-const upload = multer({ storage: multer.memoryStorage() });
 
 // 1. Admin Dashboard ka saara data ek saath laana
 router.get('/dashboard', verifyAdmin, async (req, res) => {
@@ -64,26 +61,45 @@ router.put('/orders/:id/status', verifyAdmin, async (req, res) => {
   }
 });
 
-// 3. Nayi Used Car add karna
-router.post('/cars', verifyAdmin, upload.single('image'), async (req, res) => {
+// 3. Nayi Used Car add karna (Multiple Cloudinary Images ke saath)
+router.post('/cars', verifyAdmin, upload.array('images', 6), async (req, res) => {
   try {
-    const newCar = new UsedCar({
+    const uploadedUrls =
+      req.files && req.files.length > 0
+        ? req.files.map((file) => file.path || file.secure_url)
+        : ['/used/swift.webp'];
+
+    const newCar = await UsedCar.create({
+      ownerId: req.user._id,
+      ownerName: req.user.name || 'Rahul Motors',
+      ownerMobile: req.user.phone || '9350877933',
       ...req.body,
+      image: uploadedUrls[0],
+      images: uploadedUrls,
       isUserListed: true,
     });
-    await newCar.save();
+
     res.status(201).json(newCar);
   } catch (err) {
+    console.error('Admin Add Car Error:', err);
     res.status(400).json({ message: 'Car add karne mein error aaya', error: err.message });
   }
 });
 
-// 4. Pehle se maujood Used Car ko EDIT / UPDATE karna
-router.put('/cars/:id', verifyAdmin, upload.single('image'), async (req, res) => {
+// 4. Pehle se maujood Used Car ko EDIT / UPDATE karna (Multiple Images ke saath)
+router.put('/cars/:id', verifyAdmin, upload.array('images', 6), async (req, res) => {
   try {
+    const updateData = { ...req.body };
+
+    if (req.files && req.files.length > 0) {
+      const uploadedUrls = req.files.map((file) => file.path || file.secure_url);
+      updateData.image = uploadedUrls[0];
+      updateData.images = uploadedUrls;
+    }
+
     const updatedCar = await UsedCar.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      { $set: updateData },
       { new: true }
     );
 
@@ -93,6 +109,7 @@ router.put('/cars/:id', verifyAdmin, upload.single('image'), async (req, res) =>
 
     res.json(updatedCar);
   } catch (err) {
+    console.error('Admin Edit Car Error:', err);
     res.status(400).json({ message: 'Car update karne mein error aaya', error: err.message });
   }
 });

@@ -25,7 +25,8 @@ const usedcarSchema = new mongoose.Schema(
     },
     owners: { type: Number, default: 1 },
     price: { type: Number, required: true },
-    image: { type: String, required: true },
+    image: { type: String, required: true }, // Main cover photo
+    images: [{ type: String }], // Multiple gallery photos
     description: { type: String, trim: true },
     features: [{ type: String }],
     isUserListed: { type: Boolean, default: true },
