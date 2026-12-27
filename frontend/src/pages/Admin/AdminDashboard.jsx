@@ -446,6 +446,7 @@ const AdminDashboard = () => {
                 )}
 
                 {/* TAB 3: USERS */}
+                                {/* TAB 3: USERS */}
                 {activeTab === 'users' && (
                     <div className="admin-card">
                         <h3>Registered Users</h3>
@@ -453,6 +454,7 @@ const AdminDashboard = () => {
                             <thead>
                                 <tr>
                                     <th>Name</th>
+                                    <th>Phone</th>
                                     <th>Email</th>
                                     <th>Role</th>
                                 </tr>
@@ -460,7 +462,8 @@ const AdminDashboard = () => {
                             <tbody>
                                 {users.map((u) => (
                                     <tr key={u._id}>
-                                        <td>{u.name}</td>
+                                        <td><strong>{u.name}</strong></td>
+                                        <td>{u.phone || u.mobile || 'N/A'}</td>
                                         <td>{u.email}</td>
                                         <td>{u.role}</td>
                                     </tr>
@@ -469,6 +472,7 @@ const AdminDashboard = () => {
                         </table>
                     </div>
                 )}
+
             </main>
         </div>
     );
