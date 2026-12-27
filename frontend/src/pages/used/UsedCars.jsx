@@ -24,7 +24,6 @@ function UsedCars() {
   const [dbCars, setDbCars] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
-  // Backend se saari user-posted cars fetch karein
   useEffect(() => {
     const fetchUsedCars = async () => {
       try {
@@ -47,9 +46,10 @@ function UsedCars() {
   const [sort, setSort] = useState("featured");
   const [maxBudget, setMaxBudget] = useState("all");
   const [selectedCar, setSelectedCar] = useState(null);
+  const [activeImage, setActiveImage] = useState("");
 
   const [sellModalOpen, setSellModalOpen] = useState(false);
-  const [imageFile, setImageFile] = useState(null);
+  const [imageFiles, setImageFiles] = useState([]);
   const [sellData, setSellData] = useState({
     name: "",
     variant: "",
@@ -97,11 +97,10 @@ function UsedCars() {
   }, [allCars, search, fuel, sort, maxBudget]);
 
   function handleImageUpload(e) {
-    const file = e.target.files?.[0];
-    if (file) setImageFile(file);
+    const files = Array.from(e.target.files || []);
+    setImageFiles(files);
   }
 
-  // Backend + Cloudinary par car post karein
   async function handlePostCarSubmit(event) {
     event.preventDefault();
     if (!isLoggedIn) {
@@ -121,8 +120,11 @@ function UsedCars() {
       formPayload.append("owners", sellData.owners);
       formPayload.append("price", sellData.price);
       formPayload.append("description", sellData.description);
-      if (imageFile) {
-        formPayload.append("image", imageFile);
+
+      if (imageFiles.length > 0) {
+        imageFiles.forEach((file) => {
+          formPayload.append("images", file);
+        });
       }
 
       const res = await fetch(API_URL, {
@@ -140,7 +142,7 @@ function UsedCars() {
 
       setDbCars((prev) => [data.car, ...prev]);
       setSellModalOpen(false);
-      setImageFile(null);
+      setImageFiles([]);
       setSellData({
         name: "",
         variant: "",
@@ -161,7 +163,6 @@ function UsedCars() {
     }
   }
 
-  // Owner ya Admin delete handler
   async function handleDeleteUserCar(carId) {
     if (!window.confirm("Are you sure you want to delete this car listing?")) {
       return;
@@ -189,16 +190,18 @@ function UsedCars() {
 
   function openDetails(car) {
     setSelectedCar(car);
+    setActiveImage(car.image);
     setCustomer({ name: "", mobile: "", message: "" });
     setFormError("");
   }
 
   function closeDetails() {
     setSelectedCar(null);
+    setActiveImage("");
     setFormError("");
   }
 
-  function handleCustomerChange(event) {
+   function handleCustomerChange(event) {
     const { name, value } = event.target;
     setCustomer((prev) => ({ ...prev, [name]: value }));
     setFormError("");
@@ -231,10 +234,11 @@ ${customer.message ? `*Note:* ${customer.message}` : ""}
 
 Please share availability & test drive details.`;
 
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me{phone}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     closeDetails();
   }
+
   return (
     <>
       <main className="used-page">
@@ -391,6 +395,7 @@ Please share availability & test drive details.`;
 
                     <span className="used-year-badge">
                       {car.year} {car.isUserListed ? "• Owner Listed" : ""}
+                      {car.images?.length > 1 ? ` • ${car.images.length} Photos` : ""}
                     </span>
                   </button>
 
@@ -468,8 +473,7 @@ Please share availability & test drive details.`;
             </div>
           )}
         </section>
-
-        {/* Details popup */}
+        {/* Details popup with Multiple Image Gallery */}
         {selectedCar && (
           <div
             className="used-modal-overlay"
@@ -502,11 +506,12 @@ Please share availability & test drive details.`;
                   &times;
                 </button>
               </div>
+
               <div className="used-modal-body">
                 <div className="used-modal-car">
                   <div className="used-modal-image-wrap">
                     <img
-                      src={selectedCar.image}
+                      src={activeImage || selectedCar.image}
                       alt={selectedCar.name}
                       onError={(event) => {
                         event.currentTarget.style.display = "none";
@@ -521,6 +526,44 @@ Please share availability & test drive details.`;
                       <small>CAR IMAGE</small>
                     </div>
                   </div>
+
+                  {/* Multiple Photo Thumbnails */}
+                  {selectedCar.images && selectedCar.images.length > 1 && (
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        marginTop: "10px",
+                        overflowX: "auto",
+                        paddingBottom: "4px",
+                      }}
+                    >
+                      {selectedCar.images.map((imgUrl, idx) => {
+                        const isSelected =
+                          (activeImage || selectedCar.image) === imgUrl;
+                        return (
+                          <img
+                            key={idx}
+                            src={imgUrl}
+                            alt={`${selectedCar.name} view ${idx + 1}`}
+                            onClick={() => setActiveImage(imgUrl)}
+                            style={{
+                              width: "68px",
+                              height: "50px",
+                              objectFit: "cover",
+                              borderRadius: "6px",
+                              cursor: "pointer",
+                              flexShrink: 0,
+                              border: isSelected
+                                ? "2px solid #d97706"
+                                : "2px solid rgba(255,255,255,0.15)",
+                              opacity: isSelected ? 1 : 0.7,
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
 
                   <div className="used-modal-price">
                     <span>Asking Price</span>
@@ -627,7 +670,7 @@ Please share availability & test drive details.`;
           </div>
         )}
 
-        {/* POST YOUR CAR MODAL (Logged-in Users Only) */}
+                {/* POST YOUR CAR MODAL (Logged-in Users Only - Multiple Photos) */}
         {sellModalOpen && (
           <div
             className="used-modal-overlay"
@@ -660,7 +703,7 @@ Please share availability & test drive details.`;
                   onSubmit={handlePostCarSubmit}
                 >
                   <label>
-                    Car Brand & Model
+                    Car Brand &amp; Model
                     <input
                       type="text"
                       required
@@ -778,13 +821,19 @@ Please share availability & test drive details.`;
                     </label>
                   </div>
 
-                                    <label>
-                    Upload Car Photo
+                  <label>
+                    Upload Car Photos (Up to 6)
                     <input
                       type="file"
                       accept="image/*"
+                      multiple
                       onChange={handleImageUpload}
                     />
+                    {imageFiles.length > 0 && (
+                      <small style={{ color: "#10b981", marginTop: "4px" }}>
+                        {imageFiles.length} photos selected
+                      </small>
+                    )}
                   </label>
 
                   <button
@@ -793,7 +842,7 @@ Please share availability & test drive details.`;
                     disabled={submitting}
                   >
                     {submitting
-                      ? "Uploading Photo & Posting..."
+                      ? "Uploading Photos & Posting..."
                       : "Post Car Live on Website →"}
                   </button>
                 </form>
@@ -809,4 +858,3 @@ Please share availability & test drive details.`;
 }
 
 export default UsedCars;
-
