@@ -27,9 +27,9 @@ const AdminDashboard = () => {
     const [error, setError] = useState('');
     const [submittingCar, setSubmittingCar] = useState(false);
 
-    // Edit mode track karne ke liye state
+    // Edit mode aur multiple images track karne ke liye states
     const [editingCarId, setEditingCarId] = useState(null);
-    const [imageFile, setImageFile] = useState(null);
+    const [imageFiles, setImageFiles] = useState([]);
     const [carForm, setCarForm] = useState(initialCarState);
 
     const token = localStorage.getItem('token');
@@ -83,7 +83,6 @@ const AdminDashboard = () => {
         }
     };
 
-    // Edit button dabane par form mein car ki details bharna
     const handleEditClick = (car) => {
         setEditingCarId(car._id);
         setCarForm({
@@ -97,17 +96,16 @@ const AdminDashboard = () => {
             price: car.price || '',
             description: car.description || '',
         });
-        setImageFile(null);
+        setImageFiles([]);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleCancelEdit = () => {
         setEditingCarId(null);
         setCarForm(initialCarState);
-        setImageFile(null);
+        setImageFiles([]);
     };
-
-    // Add (POST) ya Update (PUT) dono handle karega
+    // Add (POST) ya Update (PUT) dono handle karega (Multiple Images ke saath)
     const handleSaveCar = async (e) => {
         e.preventDefault();
         setSubmittingCar(true);
@@ -124,8 +122,10 @@ const AdminDashboard = () => {
             formPayload.append('price', carForm.price);
             formPayload.append('description', carForm.description.trim());
 
-            if (imageFile) {
-                formPayload.append('image', imageFile);
+            if (imageFiles.length > 0) {
+                imageFiles.forEach((file) => {
+                    formPayload.append('images', file);
+                });
             }
 
             const url = editingCarId
@@ -154,7 +154,7 @@ const AdminDashboard = () => {
             }
 
             setEditingCarId(null);
-            setImageFile(null);
+            setImageFiles([]);
             setCarForm(initialCarState);
             e.target.reset();
         } catch (err) {
@@ -183,7 +183,6 @@ const AdminDashboard = () => {
 
     if (loading) return <div style={{ padding: '40px' }}>Secured Admin Dashboard Load Ho Raha Hai...</div>;
     if (error) return <div style={{ padding: '40px', color: 'red', fontWeight: 'bold' }}>{error}</div>;
-
     return (
         <div className="admin-layout">
             <aside className="admin-sidebar">
@@ -278,7 +277,6 @@ const AdminDashboard = () => {
                         </table>
                     </div>
                 )}
-
                 {/* TAB 2: USED CARS */}
                 {activeTab === 'cars' && (
                     <div className="admin-card">
@@ -348,11 +346,19 @@ const AdminDashboard = () => {
                                 value={carForm.description}
                                 onChange={(e) => setCarForm({ ...carForm, description: e.target.value })}
                             />
-                            <input
-                                type="file"
-                                accept="image/*"
-                                onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-                            />
+                            <div>
+                                <input
+                                    type="file"
+                                    accept="image/*"
+                                    multiple
+                                    onChange={(e) => setImageFiles(Array.from(e.target.files || []))}
+                                />
+                                {imageFiles.length > 0 && (
+                                    <div style={{ fontSize: '12px', color: '#10b981', marginTop: '4px' }}>
+                                        {imageFiles.length} photo(s) selected
+                                    </div>
+                                )}
+                            </div>
                             <div style={{ display: 'flex', gap: '8px' }}>
                                 <button type="submit" className="btn-primary" disabled={submittingCar}>
                                     {submittingCar
@@ -388,11 +394,18 @@ const AdminDashboard = () => {
                                     <tr key={car._id}>
                                         <td>
                                             {car.image ? (
-                                                <img
-                                                    src={car.image}
-                                                    alt={car.name || car.title}
-                                                    style={{ width: '60px', height: '42px', objectFit: 'cover', borderRadius: '4px' }}
-                                                />
+                                                <div>
+                                                    <img
+                                                        src={car.image}
+                                                        alt={car.name || car.title}
+                                                        style={{ width: '60px', height: '42px', objectFit: 'cover', borderRadius: '4px' }}
+                                                    />
+                                                    {car.images?.length > 1 && (
+                                                        <div style={{ fontSize: '11px', color: '#9ca3af' }}>
+                                                            +{car.images.length - 1} more
+                                                        </div>
+                                                    )}
+                                                </div>
                                             ) : (
                                                 <span>No Img</span>
                                             )}
@@ -462,5 +475,4 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
-
 
