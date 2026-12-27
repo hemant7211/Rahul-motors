@@ -15,8 +15,8 @@ router.get("/", async (req, res) => {
   }
 });
 
-// 2. POST A CAR (Protected + Cloudinary)
-router.post("/", protect, upload.single("image"), async (req, res) => {
+// 2. POST A CAR (Protected + Multiple Cloudinary Images)
+router.post("/", protect, upload.array("images", 6), async (req, res) => {
   try {
     const { name, variant, year, km, fuel, transmission, owners, price, description } = req.body;
 
@@ -27,12 +27,15 @@ router.post("/", protect, upload.single("image"), async (req, res) => {
       });
     }
 
-    const imageUrl = req.file ? req.file.path : "/used/swift.webp";
+    const uploadedUrls =
+      req.files && req.files.length > 0
+        ? req.files.map((file) => file.path || file.secure_url)
+        : ["/used/swift.webp"];
 
     const newCar = await UsedCar.create({
       ownerId: req.user._id,
       ownerName: req.user.name,
-      ownerMobile: req.user.phone,
+      ownerMobile: req.user.phone || "9350877933",
       name: name.trim(),
       variant: variant?.trim() || "Standard",
       year: Number(year),
@@ -41,7 +44,8 @@ router.post("/", protect, upload.single("image"), async (req, res) => {
       transmission: transmission || "Manual",
       owners: Number(owners) || 1,
       price: Number(price),
-      image: imageUrl,
+      image: uploadedUrls[0], // Main cover photo
+      images: uploadedUrls,   // Multiple gallery photos
       description:
         description?.trim() ||
         `Direct owner listing by ${req.user.name}. Contact Rahul Motors for inspection & test drive.`,
