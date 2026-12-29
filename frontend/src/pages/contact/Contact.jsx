@@ -53,17 +53,19 @@ END:VCARD`;
       paddingTop: "8px",
     },
     logoBox: {
-      width: "150px",
+        fontFamily:"ch",
+      width: "100%",
       height: "80px",
       margin: "0 auto 12px auto",
       borderRadius: "6px",
-      background: "linear-gradient(135deg, #a9a6a5, #000000)",
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
       fontSize: "24px",
       fontWeight: "800",
+      color:"#f95858",
       boxShadow: "0 10px 25px rgba(0, 0, 0, 0.3)",
+      backgroundColor:"black"
     },
     title: {
       fontSize: "30px",
@@ -72,6 +74,7 @@ END:VCARD`;
       letterSpacing: "-0.5px",
     },
     tagline: {
+        fontFamily:"ch",
       color: "#000000",
       fontSize: "25px",
       marginTop: "4px",
@@ -104,6 +107,7 @@ END:VCARD`;
       gap: "12px",
     },
     footer: {
+        fontFamily:"ch",
       textAlign: "center",
       paddingBottom: "4px",
     },
@@ -118,7 +122,7 @@ END:VCARD`;
     <div style={styles.container}>
       {/* Top Header */}
       <div style={styles.header}>
-        <div style={styles.logoBox}>RAHUL MOTORS</div>
+        <div style={styles.logoBox}>ॐ 🔱 Rahul Motors 🔱 ॐ</div>
         {/* <h1 style={styles.title}>{business.name}</h1> */}
         <p style={styles.tagline}>{business.tagline}</p>
       </div>
@@ -134,6 +138,7 @@ END:VCARD`;
             ...styles.btnBase,
             backgroundColor: "#60d0e7",
             color: "#09090b",
+            fontFamily:"ch",
             fontWeight: "700",
             boxShadow: "0 10px 25px rgba(255, 255, 255, 0.12)",
           }}
@@ -150,8 +155,9 @@ END:VCARD`;
           onClick={handleSaveContact}
           style={{
             ...styles.btnBase,
-            backgroundColor: "#f4710c",
+            backgroundColor: "#3a3a3a",
             color: "#ffffff",
+            fontFamily:"ch",
             border: "1px solid #27272a",
           }}
         >
@@ -171,6 +177,7 @@ END:VCARD`;
             ...styles.btnBase,
             backgroundColor: "#3a6718",
             color: "#ffffff",
+            fontFamily:"ch",
             boxShadow: "0 10px 20px rgba(5, 150, 105, 0.25)",
           }}
         >
@@ -190,6 +197,7 @@ END:VCARD`;
             ...styles.btnBase,
             background: "linear-gradient(90deg, #9333ea, #db2777, #f97316)",
             color: "#ffffff",
+            fontFamily:"ch",
             boxShadow: "0 10px 20px rgba(219, 39, 119, 0.25)",
           }}
         >
@@ -199,12 +207,33 @@ END:VCARD`;
           </span>
           <span style={{ color: "#fbcfe8", fontSize: "18px" }}>→</span>
         </a>
+
+      {/* 5. Website Button */}
+      <a
+        href="https://rahul-motors.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          ...styles.btnBase,
+          backgroundColor: "#000000",
+          color: "#ffffff",
+          fontFamily:"ch",
+          border: "1px solid #ffffff",
+          boxShadow: "0 10px 20px rgba(0, 0, 0, 0.2)",
+        }}
+      >
+        <span style={styles.btnLeft}>
+          <span style={{ fontSize: "20px" }}>🌐</span>
+          <span>Visit Our Website</span>
+        </span>
+        <span style={{ color: "#D97706", fontSize: "18px" }}>→</span>
+      </a>
       </div>
 
       {/* Bottom Footer */}
       <div style={styles.footer}>
-        <p style={styles.footerText}>
-          Near Red Rock Cinema, Ramnagar, Palwal
+        <p style={styles.foote}>
+          📍 ╰┈➤ Near Forest Office Camp, Palwal,HR
         </p>
       </div>
     </div>
