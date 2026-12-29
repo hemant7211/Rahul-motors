@@ -1,6 +1,5 @@
-
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
 import AboutUs from "./pages/AboutUs.jsx";
@@ -16,6 +15,7 @@ import AdminDashboard from "./pages/Admin/AdminDashboard";
 import Home from "./pages/home/Home";
 
 // Lazy loading
+const Contact = lazy(() => import("./pages/contact/Contact"));
 const Services = lazy(() => import("./pages/services/Services"));
 const Washing = lazy(() => import("./pages/washing/Washing"));
 const Modification = lazy(() => import("./pages/modification/Modification"));
@@ -87,127 +87,135 @@ function PageLoader() {
   );
 }
 
+// Alag wrapper banaya taaki useLocation() BrowserRouter ke andar chal sake
+function AppContent() {
+  const location = useLocation();
+  // Jab URL '/contact' hoga toh Navbar hide rahega (No-Scroll QR screen ke liye)
+  const hideNavbar = location.pathname.toLowerCase() === "/contact";
+
+  return (
+    <>
+      {!hideNavbar && <Navbar />}
+
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          {/* Public pages */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/washing" element={<Washing />} />
+          <Route path="/modification" element={<Modification />} />
+
+          {/* Public spare parts pages */}
+          <Route path="/spare-parts" element={<SpareParts />} />
+          <Route
+            path="/spare-parts/:category/:id"
+            element={<SpareProductDetails />}
+          />
+
+          {/* Protected pages */}
+          <Route
+            path="/cart"
+            element={
+              <ProtectedRoute>
+                <Cart />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <ProtectedRoute>
+                <Checkout />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/modification-checkout"
+            element={
+              <ProtectedRoute>
+                <ModificationCheckout />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Admin */}
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminDashboard />
+              </AdminRoute>
+            }
+          />
+
+          {/* Car pages */}
+          <Route path="/rental-cars" element={<RentalCars />} />
+          <Route path="/used-cars" element={<UsedCars />} />
+
+          {/* Authentication */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+
+          {/* 404 Page */}
+          <Route
+            path="*"
+            element={
+              <div
+                style={{
+                  minHeight: "70vh",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: "#111827",
+                  color: "#f9fafb",
+                  textAlign: "center",
+                  padding: "2rem",
+                }}
+              >
+                <h1
+                  style={{
+                    color: "#d97706",
+                    fontSize: "48px",
+                    margin: 0,
+                  }}
+                >
+                  404
+                </h1>
+                <p style={{ color: "#9ca3af", margin: "10px 0 20px" }}>
+                  Oops! Yeh page exist nahi karta.
+                </p>
+                <Link
+                  to="/"
+                  style={{
+                    padding: "10px 20px",
+                    background: "#d97706",
+                    color: "#111827",
+                    borderRadius: "6px",
+                    textDecoration: "none",
+                    fontWeight: "700",
+                  }}
+                >
+                  Back to Home →
+                </Link>
+              </div>
+            }
+          />
+        </Routes>
+      </Suspense>
+    </>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-
       <AuthProvider>
         <CartProvider>
-          <Navbar />
-
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              {/* Public pages */}
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<AboutUs />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/washing" element={<Washing />} />
-              <Route path="/modification" element={<Modification />} />
-
-              {/* Public spare parts pages */}
-              <Route path="/spare-parts" element={<SpareParts />} />
-
-              <Route
-                path="/spare-parts/:category/:id"
-                element={<SpareProductDetails />}
-              />
-
-              {/* Protected pages */}
-              <Route
-                path="/cart"
-                element={
-                  <ProtectedRoute>
-                    <Cart />
-                  </ProtectedRoute>
-                }
-              />
-
-              <Route
-                path="/checkout"
-                element={
-                  <ProtectedRoute>
-                    <Checkout />
-                  </ProtectedRoute>
-                }
-              />
-
-              <Route
-                path="/modification-checkout"
-                element={
-                  <ProtectedRoute>
-                    <ModificationCheckout />
-                  </ProtectedRoute>
-                }
-              />
-
-              {/* Admin */}
-              <Route
-                path="/admin"
-                element={
-                  <AdminRoute>
-                    <AdminDashboard />
-                  </AdminRoute>
-                }
-              />
-
-              {/* Car pages */}
-              <Route path="/rental-cars" element={<RentalCars />} />
-              <Route path="/used-cars" element={<UsedCars />} />
-
-              {/* Authentication */}
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-
-              {/* 404 Page */}
-              <Route
-                path="*"
-                element={
-                  <div
-                    style={{
-                      minHeight: "70vh",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "#111827",
-                      color: "#f9fafb",
-                      textAlign: "center",
-                      padding: "2rem",
-                    }}
-                  >
-                    <h1
-                      style={{
-                        color: "#d97706",
-                        fontSize: "48px",
-                        margin: 0,
-                      }}
-                    >
-                      404
-                    </h1>
-
-                    <p style={{ color: "#9ca3af", margin: "10px 0 20px" }}>
-                      Oops! Yeh page exist nahi karta.
-                    </p>
-
-                    <Link
-                      to="/"
-                      style={{
-                        padding: "10px 20px",
-                        background: "#d97706",
-                        color: "#111827",
-                        borderRadius: "6px",
-                        textDecoration: "none",
-                        fontWeight: "700",
-                      }}
-                    >
-                      Back to Home →
-                    </Link>
-                  </div>
-                }
-              />
-            </Routes>
-          </Suspense>
+          <AppContent />
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>
