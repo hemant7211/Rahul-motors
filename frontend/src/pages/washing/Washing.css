@@ -79,7 +79,7 @@
   width: 65%;
   height: 100%;
   object-fit: cover;
-  z-index: 0;
+  z-index: 1;
 }
 
 .washing-hero-overlay {
@@ -90,7 +90,7 @@
     90deg,
     #07111b 0%,
     #07111b 35%,
-    rgba(7, 17, 27, 0.92) 30%,
+    rgba(7, 17, 27, 0.92) 0%,
     rgba(7, 17, 27, 0.25) 80%,
     rgba(7, 17, 27, 0.45) 100%
   );
@@ -191,7 +191,7 @@
    SERVICES
 ========================================================= */
 .washing-services {
-  background: #07111b;
+  background: #e3f1ff;
   border-top: 1px solid #22303d;
 }
 
@@ -210,16 +210,16 @@
   align-items: flex-start;
   gap: 20px;
   padding: 27px;
-  border: 1px solid #263746;
+  border: 1px solid #000000;
   border-radius: 10px;
-  background: rgba(14, 28, 41, 0.7);
+  background: black;
   transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
 .washing-service-card:hover {
   transform: translateY(-5px);
   border-color: #d97706;
-  background: #101f2d;
+  background: #000000;
 }
 
 .washing-service-icon {
@@ -258,8 +258,8 @@
 .service-details {
   width: 100%;
   padding: 80px 6%;
-  background: #081521;
-  border-top: 1px solid #22303d;
+  background: #bec4ca;
+  /* border-top: 1px solid #22303d; */
 }
 
 .service-details-container {
@@ -297,7 +297,7 @@
 }
 
 .service-details-text h2 { margin: 0 0 15px; font-size: 38px; line-height: 1.15; }
-.details-description { margin: 0 0 25px; color: #aeb9c4; font-size: 14px; line-height: 1.8; }
+.details-description { margin: 0 0 25px; color: #000000; font-size: 14px; line-height: 1.8; }
 
 .included-list {
   display: grid;
@@ -310,7 +310,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #e1e6eb;
+  color: #000000;
   font-size: 13px;
 }
 
@@ -321,7 +321,7 @@
   overflow: hidden;
   border-radius: 12px;
   border: 1px solid #304150;
-  transform: skewX(-3deg);
+  transform: skewX(0deg);
 }
 
 .service-details-image img {
@@ -335,7 +335,7 @@
 /* =========================================================
    PROCESS
 ========================================================= */
-.washing-process { background: #07111b; }
+.washing-process { background: #e3f1ff; }
 .process-heading { max-width: 1100px; margin: 0 auto 40px; }
 .process-heading h2 { font-size: 30px; }
 
@@ -376,21 +376,21 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #d97706;
+  background: #e1a96a;
   color: #ffffff;
   font-size: 10px;
   font-weight: 700;
 }
 
-.process-arrow { flex-shrink: 0; color: #5a6874; }
+.process-arrow { flex-shrink: 0; color: #0e8fff; }
 
 /* =========================================================
    PACKAGES
 ========================================================= */
 .washing-packages {
   background:
-    linear-gradient(rgba(7, 17, 27, 0.92), rgba(7, 17, 27, 0.96)),
-    url("/wash/wheel.webp") center / cover;
+    /* linear-gradient(rgba(176, 198, 221, 0.92), rgba(173, 213, 252, 0.96)), */
+    url("/wash/hero.webp") center / cover;
   border-top: 1px solid #22303d;
 }
 
@@ -467,12 +467,12 @@
    WHY CHOOSE US
 ========================================================= */
 .washing-why {
-  background: #081521;
-  border-top: 1px solid #22303d;
+  background: #e3f1ff;;
+  /* border-top: 1px solid #22303d; */
 }
 
 .why-heading { max-width: 1000px; margin: 0 auto 40px; }
-.why-heading h2 { font-size: 30px; }
+.why-heading h2 { font-size: 30px; color: black; }
 
 .why-grid {
   max-width: 1000px;
@@ -489,8 +489,8 @@
 
 .why-item:last-child { border-right: none; }
 .why-item svg { width: 30px; height: 30px; margin-bottom: 12px; color: #d97706; }
-.why-item h3 { margin: 0 0 8px; font-size: 14px; }
-.why-item p { margin: 0; color: #919eaa; font-size: 11px; line-height: 1.6; }
+.why-item h3 { margin: 0 0 8px; font-size: 14px; color: black; }
+.why-item p { margin: 0; color: #000000; font-size: 11px; line-height: 1.6; }
 /* =========================================================
 CTA
 ========================================================= */
@@ -501,10 +501,11 @@ align-items: center;
 justify-content: space-between;
 gap: 30px;
 padding: 25px 7%;
-background:
+background-color:black;
+/* background:
 linear-gradient(90deg, rgba(7, 17, 27, 0.96), rgba(85, 47, 13, 0.45)),
 url("/wash/wheel.webp") center / cover;
-border-top: 1px solid #d97706;
+border-top: 1px solid #d97706; */
 }
 .cta-content { display: flex; align-items: center; gap: 20px; }
 .cta-icon { color: #d97706; }

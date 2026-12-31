@@ -86,8 +86,8 @@ function Home() {
   decoding="async" className="service-img" />
                 <div className="service-content">
                   <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <Link to={service.link} className="service-link">Explore More →</Link>
+                  {/* <p>{service.description}</p> */}
+                  <Link to={service.link} className="service-link"><button className="explore-btn">Explore More →</button></Link>
                 </div>
               </div>
             ))}
@@ -102,8 +102,8 @@ function Home() {
   decoding="async" />
                 <div className="f-content">
                   <h3>{car.name}</h3>
-                  <p>{car.details}</p>
-                  <Link to={car.link} className="service-link"> Check Now → </Link>
+                  {/* <p>{car.details}</p> */}
+                  <Link to={car.link} className="service-link"><button className="explore-btn">Check Now</button> </Link>
                 </div>
               </div>
             ))}
