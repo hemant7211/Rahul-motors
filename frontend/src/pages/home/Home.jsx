@@ -110,7 +110,7 @@ function Home() {
           </div>
         </section>
         <section className="wash">
-          <h1>⚙︎ ── 🛠️ Auto Detailing 🛠️ ── ⚙︎</h1>
+          <h1>⚙︎ ──🛠️ Car Detailing 🛠️── ⚙︎</h1>
           <div className="wash-container">
             {detailingServices.map((item) => (
               <div className="wash-detail" key={item.id}>

@@ -23,7 +23,7 @@ export const servicesList = [
     },
     {
         id: 4,
-        title: "Car Painting & Denting",
+        title: "Car Painting ",
         description: "Factory-finish body paint, scratch removal, and dent repair.",
         image: "/services/paint1.webp",
         link: "/modification",
@@ -37,7 +37,7 @@ export const servicesList = [
     },
     {
         id: 6,
-        title: "Car Sell & Rent",
+        title: "Car Sell",
         description: "Buy certified pre-owned cars or book self-drive rentals easily.",
         image: "/services/rent.webp",
         link: "/used-cars",

@@ -42,7 +42,7 @@ function Footer() {
 
           <p className="rm-footer-description">
          RAHUL MOTORS
-          <p> Complete Automotive Solutions | GLS Group</p>
+          <span> Complete Automotive Solutions | GLS Group</span>
           </p>
 
           {/* TRUST ICONS */}
